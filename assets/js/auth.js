@@ -220,9 +220,23 @@ async function updatePassword(event) {
     $("confirmPassword").value = "";
 
     showElement("resetForm", false);
+    showElement("verifyLink", false);
+    showElement("verificationPanel", false);
+
+    document.querySelectorAll(
+      '[data-i18n="resetPassword"], [data-i18n="resetDescription"]'
+    ).forEach(element => {
+      element.hidden = true;
+    });
+
+    hideMessage();
     showElement("successPanel", true);
 
-    showMessage("passwordUpdated", "success");
+    const successPanel = $("successPanel");
+    if (successPanel) {
+      successPanel.setAttribute("role", "status");
+      successPanel.setAttribute("aria-live", "polite");
+    }
 
     try {
       await supabase.auth.signOut({
