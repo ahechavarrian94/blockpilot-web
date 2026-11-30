@@ -1,0 +1,258 @@
+:root {
+  color-scheme: dark;
+  --bg: #0D1117;
+  --surface: #161B22;
+  --green: #35E88A;
+  --text: #F0F6FC;
+  --muted: #8B949E;
+  --border: #30363D;
+  --danger: #FF6464;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.portal {
+  width: 100%;
+  max-width: 440px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  background: #143D2C;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+}
+
+.brand h1 {
+  font-size: 32px;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.brand h1 span {
+  color: var(--green);
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 24px;
+}
+
+.card h2 {
+  text-align: center;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.description {
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.security-icon {
+  color: var(--green);
+  text-align: center;
+  font-size: 42px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 15px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font: inherit;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--green);
+  color: #0D1117;
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-inline-end: 65px;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--muted);
+}
+
+.helper {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.message {
+  padding: 14px;
+  margin-top: 18px;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+.message.success {
+  color: var(--green);
+  background: rgba(53,232,138,.08);
+  border: 1px solid var(--green);
+}
+
+.message.error {
+  color: var(--danger);
+  background: rgba(255,100,100,.08);
+  border: 1px solid var(--danger);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.language {
+  max-width: 200px;
+  margin: 24px auto 0;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 24px;
+}
+
+a {
+  color: var(--green);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #F4F7F6;
+    --surface: #FFFFFF;
+    --text: #17221D;
+    --muted: #59665F;
+    --border: #D4DED8;
+    --danger: #B42318;
+  }
+
+  a, .security-icon, .brand h1 span,
+  .message.success {
+    color: #087A43;
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 22px 16px;
+  }
+
+  .card h2 {
+    font-size: 21px;
+  }
+}
+
+.otp-input {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  min-height: 64px;
+  font-variant-numeric: tabular-nums;
+  border-color: var(--green);
+}
+
+.centered {
+  text-align: center;
+}
+
+.secondary-button {
+  display: block;
+  margin: 12px auto;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--green);
+  border: none;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: light) {
+  .secondary-button {
+    color: #087A43;
+  }
+}

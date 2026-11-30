@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self' data:;
+    font-src 'self';
+    connect-src https://azjxmvjmdtjexfzhodyf.supabase.co;
+    object-src 'none';
+    base-uri 'none';
+    form-action 'none';
+    frame-src 'none';
+    worker-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D1117">
+  <title>BlockPilot | Security Center</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="portal">
+    <header class="brand">
+      <div class="logo">
+        <svg width="38" height="38" viewBox="0 0 24 24"
+          fill="currentColor" aria-hidden="true">
+          <path d="M21 3L3 10.5L10.5 13.5L13.5 21L21 3Z"/>
+        </svg>
+      </div>
+      <h1>Block<span>Pilot</span></h1>
+      <p>Drive Smarter. Earn More.</p>
+    </header>
+
+    <section class="card">
+      <div class="security-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.7" aria-hidden="true">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+
+      <h2 data-i18n="securityCenter">Security Center</h2>
+
+      <p class="description" data-i18n="portalDescription">
+        Welcome to the official BlockPilot security portal.
+        Manage your account securely.
+      </p>
+
+      <p class="helper" data-i18n="emailInstructions">
+        To verify your email or reset your password,
+        please use the secure link sent to your email address.
+      </p>
+
+      <p class="helper" data-i18n="securityWarning">
+        Never share your password or verification codes
+        with anyone.
+      </p>
+    </section>
+
+    <div class="language">
+      <select id="languageSelect" aria-label="Language">
+        <option value="auto">System language</option>
+        <option value="en">English (US)</option>
+        <option value="es">Español</option>
+        <option value="pt">Português (Brasil)</option>
+        <option value="tr">Türkçe</option>
+        <option value="it">Italiano</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ar">العربية</option>
+        <option value="ru">Русский</option>
+      </select>
+    </div>
+
+    <footer>
+      &copy; 2026 BlockPilot.<br>
+      <span data-i18n="rights">All rights reserved.</span>
+    </footer>
+  </main>
+
+  <script src="assets/js/i18n.js" defer></script>
+</body>
+</html>

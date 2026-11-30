@@ -1,0 +1,29 @@
+{
+  "name": "blockpilot-web",
+  "version": "1.0.0",
+  "description": "Official BlockPilot Web Portal",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild assets/js/auth.js --bundle --minify --format=esm --platform=browser --target=es2020 --outfile=assets/js/auth.bundle.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahechavarrian94/blockpilot-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ahechavarrian94/blockpilot-web/issues"
+  },
+  "homepage": "https://github.com/ahechavarrian94/blockpilot-web#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}
