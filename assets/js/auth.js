@@ -20,12 +20,27 @@ const $ = id => document.getElementById(id);
 const t = key =>
   window.BlockPilotI18n?.t(key) || key;
 
-const params = new URLSearchParams(
+const hashParams = new URLSearchParams(
   window.location.hash.substring(1)
 );
 
-let tokenHash = params.get("token_hash");
-const tokenType = params.get("type");
+const queryParams = new URLSearchParams(
+  window.location.search
+);
+
+function readLinkParameter(name) {
+  const values = [
+    ...hashParams.getAll(name),
+    ...queryParams.getAll(name)
+  ];
+
+  return values.length === 1
+    ? values[0]
+    : null;
+}
+
+let tokenHash = readLinkParameter("token_hash");
+const tokenType = readLinkParameter("type");
 
 let recoveryVerified = false;
 let recoverySessionExpiresAt = 0;
@@ -387,16 +402,30 @@ function refreshCodeControls() {
 
   const waiting = now < resendAvailableAt;
 
-  const active = Boolean(
-    recoveryEmail &&
-    now < codeExpiresAt
-  );
+  const active = !recoveryEmail ||
+    now < codeExpiresAt;
 
   $("sendCode").disabled =
     busy || waiting || Boolean(recoveryEmail);
 
-  $("resendCode").disabled =
+  const resendButton = $("resendCode");
+
+  resendButton.disabled =
     busy || waiting || !recoveryEmail;
+
+  const remaining = Math.max(
+    0,
+    Math.ceil((resendAvailableAt - now) / 1000)
+  );
+
+  const countdown = $("resendCountdown");
+
+  if (countdown) {
+    countdown.hidden = !waiting;
+    countdown.textContent = waiting
+      ? `(${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")})`
+      : "";
+  }
 
   $("verifyCode").disabled =
     busy || !active;
@@ -412,7 +441,7 @@ function refreshCodeControls() {
   if (notice) {
     notice.hidden = !recoveryEmail;
 
-    if (active) {
+    if (recoveryEmail && active) {
       const seconds = Math.ceil(
         (codeExpiresAt - now) / 1000
       );
@@ -494,7 +523,14 @@ async function verifyRecoveryCode(event) {
 
   if (busy) return;
 
-  if (!recoveryEmail ||
+  const emailInput = $("recoveryEmail");
+
+  if (!emailInput.reportValidity()) return;
+
+  const email = recoveryEmail ||
+    emailInput.value.trim();
+
+  if (recoveryEmail &&
       Date.now() >= codeExpiresAt) {
     showMessage("invalidCode");
     return;
@@ -516,7 +552,7 @@ async function verifyRecoveryCode(event) {
   try {
     const { data, error } =
       await supabase.auth.verifyOtp({
-        email: recoveryEmail,
+        email,
         token: code,
         type: "recovery"
       });
